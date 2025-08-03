@@ -1,0 +1,707 @@
+@font-face {
+  font-family: 'Nothing Font';
+  src: url('./assets/nothing-font-5x7.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* Box-sizing reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margins and padding */
+body, h1, h2, h3, h4, h5, h6, p, ul, ol, li, figure, figcaption, blockquote, dl, dd {
+  margin: 0;
+  padding: 0;
+}
+
+/* Set default font inheritance for form elements */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* Responsive images */
+img, picture, video, canvas, svg {
+  max-width: 100%;
+  display: block;
+}
+body{
+  background: linear-gradient(135deg, #18181b 0%, #23272f 100%);
+  color: #f3f4f6;
+  font-family: 'JetBrains Mono', monospace;
+  min-height: 100vh;
+  letter-spacing: 0.01em;
+}
+
+.page {
+  margin-left: auto;
+  margin-right: auto;
+  padding: 3.5rem 1rem 8rem;
+  min-height: 100svh;
+  max-width: 700px;
+  /* Remove background, border, and box-shadow for a plain look */
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.header {
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.03em;
+}
+
+.text-gray-500 {
+  color: #94a3b8;
+}
+
+.text-white {
+  color: #f3f4f6;
+}
+
+
+
+.intro {
+  
+  line-height: 1.7;
+ 
+  padding: 1.5rem 1.2rem;
+  
+  
+  margin-top: 1.5rem;
+}
+
+.font-nothing{
+  font-family: 'Nothing Font', monospace;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 2rem 0.5rem 4rem;
+    max-width: 98vw;
+  }
+  .header {
+    font-size: 2rem;
+  }
+  .intro {
+    font-size: 1rem;
+    padding: 1rem 0.5rem;
+  }
+}
+ 
+.button-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.fancy-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #18181b;
+  color: #f3f4f6;
+  border: 1.5px solid #23272f;
+  border-radius: 0.8rem;
+  padding: 0.7rem 1.4rem;
+  font-family: inherit;
+  font-weight: 600;
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.18);
+  transition: background 0.18s, border 0.18s, color 0.18s, box-shadow 0.18s;
+  cursor: pointer;
+  outline: none;
+}
+
+.fancy-btn:hover, .fancy-btn:focus {
+  background: var(--cardColorForeground);
+  color: var(--brand);
+  border-color: var(--brand);
+  box-shadow: 0 4px 16px 0 rgba(56,189,248,0.10);
+}
+
+.btn-icon {
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+}
+
+.or-text {
+  color: #52525b;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+:root {
+  --cardColor: #18181b;
+  --cardColorForeground: #23272f;
+  --brand: #00ffb3;
+}
+
+.modern-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1.1rem;
+  height: 2.1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 500;
+  border-radius: 0.7rem;
+  border: none;
+  background: var(--cardColor);
+  color: #fff;
+  box-shadow:
+    0px 32px 64px -16px #0006,
+    0px 16px 32px -8px #0006,
+    0px 8px 16px -4px #0005,
+    0px 4px 8px -2px #0005,
+    0px -8px 16px -1px #0004,
+    0px 2px 4px -1px #0005,
+    0px 0px 0px 1px #000,
+    inset 0px 0px 0px 1px #ffffff14,
+    inset 0px 1px 0px #ffffff33;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+}
+
+.modern-btn:hover,
+.modern-btn:focus {
+  background: var(--cardColorForeground);
+  color: var(--brand);
+}
+
+.btn-svg {
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.modern-btn:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.timeline {
+  margin: 3rem 0 2rem 0;
+  padding: 0 0.5rem;
+  position: relative;
+}
+
+.timeline-track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 2.5rem; /* enough space for dots */
+  position: relative;
+  z-index: 2;
+}
+
+.timeline-dot {
+  width: 1.2rem;
+  height: 1.2rem;
+  background: #18181b;
+  border: 2.5px solid var(--brand);
+  border-radius: 50%;
+  z-index: 3;
+  box-shadow: 0 2px 8px 0 #00ffb355;
+  transition: border-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.timeline-dot:not(.active) {
+  border-color: #23272f;
+  box-shadow: none;
+}
+.timeline-dot.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px #00ffb322;
+}
+
+/* The line itself */
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, #23272f 80%, #23272f00 100%);
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+/* Timeline items below */
+.timeline-items {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 0.5rem;
+  position: relative;
+  z-index: 2;
+  gap: 1.2rem; /* Add gap for spacing */
+}
+
+.timeline-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 140px;      /* Allow cards to grow/shrink, base width 140px */
+  min-width: 120px;
+  max-width: 200px;     /* Prevent cards from getting too wide */
+  background: var(--cardColor);
+  border-radius: 1rem;
+  padding: 1.1rem 1.2rem 0.7rem 1.2rem;
+  box-shadow:
+  0px 32px 64px -16px #0006,
+  0px 16px 32px -8px #0006,
+  0px 8px 16px -4px #0005,
+  0px 4px 8px -2px #0005,
+  0px -8px 16px -1px #0004,
+  0px 2px 4px -1px #0005,
+  0px 0px 0px 1px #000,
+  inset 0px 0px 0px 1px #ffffff14,
+  inset 0px 1px 0px #ffffff33;
+transition: background 0.18s, color 0.18s, box-shadow 0.18s; margin: 0 0.2rem;
+  position: relative;
+  word-break: break-word;      /* Break long words */
+  overflow: hidden;
+  text-align: center;
+}
+.timeline-item:hover,
+.timeline-item:focus {
+  background: var(--cardColorForeground);
+  
+}
+.timeline-title:hover,
+.timeline-title:focus {
+  color: var(--brand);
+  cursor: pointer;
+}
+.timeline-icon {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-title {
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.timeline-date {
+  color: #737373;
+  font-size: 0.95rem;
+  margin-top: 0.1rem;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.timeline-title, .timeline-date {
+  width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-align: center;
+  white-space: normal;         /* Allow wrapping */
+}
+
+@media (max-width: 800px) {
+  .timeline-items {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .timeline-track {
+    display: none;
+  }
+  .timeline-dot {
+    display: none;
+  }
+}
+
+/* Make the last dot less prominent or invisible if you want */
+.timeline-dot.timeline-dot-button {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Style the button timeline item */
+.timeline-item.timeline-item-button {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  min-width: 140px;
+  max-width: 220px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.timeline-item.timeline-item-button .modern-btn {
+  margin-top: 1.2rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.timeline-dot-link {
+  background: #23272f; /* match your timeline background */
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px #00ffb322;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+  padding: 0; /* remove extra padding */
+}
+.timeline-dot-link:hover,
+.timeline-dot-link:focus {
+  background: #18181b;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 6px #00ffb355;
+}
+.timeline-dot-link svg {
+  display: block;
+}
+
+.thin-btn {
+  padding: 0.25rem 0.9rem;
+  height: 1.8rem;
+  font-size: 0.92rem;
+  border-radius: 0.6rem;
+  min-width: 2.2rem;
+  background: var(--cardColor);
+  color: #fff;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 2px 8px 0 #0003, 0 0px 0px 1px #23272f, inset 0px 1px 0px #ffffff14;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+  cursor: pointer;
+}
+.thin-btn:hover,
+.thin-btn:focus {
+  background: var(--cardColorForeground);
+  color: var(--brand);
+}
+.social-row {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+  justify-content: center;
+}
+/* Modern Project Card Styles */
+.modern-project-card {
+  background: var(--cardColor);
+  border-radius: 1.2rem;
+  box-shadow:
+  0px 32px 64px -16px #0006,
+  0px 16px 32px -8px #0006,
+  0px 8px 16px -4px #0005,
+  0px 4px 8px -2px #0005,
+  0px -8px 16px -1px #0004,
+  0px 2px 4px -1px #0005,
+  0px 0px 0px 1px #000,
+  inset 0px 0px 0px 1px #ffffff14,
+  inset 0px 1px 0px #ffffff33;
+transition: background 0.18s, color 0.18s, box-shadow 0.18s; margin: 0 0.2rem;
+   border: 1.5px solid var(--cardColorForeground);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: box-shadow 0.18s, border-color 0.18s, transform 0.18s;
+  margin-bottom: 0.5rem;
+}
+.modern-project-card:hover, .modern-project-card:focus-within {
+ 
+  transform: translateY(-2px) scale(1.01);
+}
+
+.modern-project-image img {
+  width: 100%;
+  height: 9rem;
+  object-fit: cover;
+  border-top-left-radius: 1.2rem;
+  border-top-right-radius: 1.2rem;
+}
+
+.modern-project-content {
+  padding: 1.1rem 1.2rem 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.modern-project-title {
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.1rem;
+  letter-spacing: 0.01em;
+}
+
+.modern-project-desc {
+  color: #b3b3b3;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  min-height: 2.2em;
+}
+
+.modern-project-links {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 0.2rem;
+}
+
+.modern-btn.modern-btn-small {
+  padding: 0.25rem 0.9rem;
+  font-size: 0.92rem;
+  border-radius: 0.7rem;
+  min-width: 2.2rem;
+  background: var(--cardColorForeground);
+  
+  border: none;
+  box-shadow:
+  0px 32px 64px -16px #0006,
+  0px 16px 32px -8px #0006,
+  0px 8px 16px -4px #0005,
+  0px 4px 8px -2px #0005,
+  0px -8px 16px -1px #0004,
+  0px 2px 4px -1px #0005,
+  0px 0px 0px 1px #000,
+  inset 0px 0px 0px 1px #ffffff14,
+  inset 0px 1px 0px #ffffff33;
+transition: background 0.18s, color 0.18s, box-shadow 0.18s; margin: 0 0.2rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.modern-btn.modern-btn-small:hover,
+.modern-btn.modern-btn-small:focus {
+  color: var(--brand);
+
+
+}
+
+.modern-project-tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.2rem;
+}
+.modern-project-tag {
+  background: #23272f;
+
+  font-size: 0.75rem;
+  padding: 0.18rem 0.7rem;
+  border-radius: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.modern-taskbar {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.15rem;
+  background: var(--cardColor);
+  border-radius: 1.5rem;
+  box-shadow: 0 2px 12px 0 #0005, 0 0px 0px 1px #23272f, inset 0px 1px 0px #ffffff14;
+  padding: 0.32rem 1.1rem;
+  min-width: 220px;
+  width: fit-content;
+  border: 1px solid var(--cardColorForeground);
+  backdrop-filter: blur(6px);
+}
+
+@media (max-width: 600px) {
+  .modern-taskbar {
+    padding: 0.18rem 0.5rem;
+    min-width: 90vw;
+    max-width: 98vw;
+    left: 50%;
+    bottom: 0.7rem;
+    transform: translateX(-50%);
+  }
+}
+
+.taskbar-item {
+  background: none;
+  border: none;
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  color: #737373;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.48rem 1.05rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+
+.taskbar-icon svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.taskbar-label {
+  font-size: 0.92rem;
+}
+
+.taskbar-item.active,
+.taskbar-item:focus {
+  color: #fff;
+  background: var(--cardColorForeground);
+}
+
+.taskbar-item.active .taskbar-label,
+.taskbar-item:focus .taskbar-label {
+  font-weight: 700;
+  color: #fff;
+}
+
+.skills-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem 1rem;
+}
+
+.skills-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.01em;
+}
+
+.skills-subtitle {
+  font-size: 1rem;
+  color: #b3b3b3;
+  font-weight: 400;
+  margin-left: 0.7rem;
+}
+
+.skills-intro {
+  color: #b3b3b3;
+  font-size: 1.08rem;
+  margin-bottom: 1.5rem;
+  margin-top: 0.5rem;
+  line-height: 1.7;
+}
+
+.skills-section-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  margin-top: 2.2rem;
+}
+
+.skills-section {
+  margin-bottom: 0.2rem;
+}
+
+.skills-section-title {
+  color: #00ffb3;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+  margin-bottom: 0.7rem;
+  letter-spacing: 0.03em;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  background: var(--cardColorForeground, #23272f);
+  color: #fff;
+  font-size: 0.98rem;
+  font-family: inherit;
+  font-weight: 500;
+  border-radius: 1.2em;
+  padding: 0.32em 1.1em 0.32em 0.9em;
+  box-shadow:
+  0px 32px 64px -16px #0006,
+  0px 16px 32px -8px #0006,
+  0px 8px 16px -4px #0005,
+  0px 4px 8px -2px #0005,
+  0px -8px 16px -1px #0004,
+  0px 2px 4px -1px #0005,
+  0px 0px 0px 1px #000,
+  inset 0px 0px 0px 1px #ffffff14,
+  inset 0px 1px 0px #ffffff33;
+ transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+ border: 1px solid #23272f;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+  margin-bottom: 0.2em;
+  user-select: none;
+}
+
+.pill-icon {
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  .skills-page {
+    padding: 1.2rem 0.2rem 2rem 0.2rem;
+  }
+  .skills-title {
+    font-size: 1.3rem;
+  }
+  .skills-section-title {
+    font-size: 1rem;
+  }
+  .skills-list {
+    gap: 0.4rem;
+  }
+  .pill {
+    font-size: 0.92rem;
+    padding: 0.22em 0.7em 0.22em 0.6em;
+  }
+}
+.pill-icon {
+  font-size: 1.15em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
